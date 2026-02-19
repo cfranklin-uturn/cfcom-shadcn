@@ -4,39 +4,50 @@ import {
   SidebarInset,
   SidebarProvider,
 } from "@/components/ui/sidebar"
-import { Card, CardContent } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { getResumeData } from "@/lib/resume"
-import { 
-  IconMail, 
-  IconPhone, 
-  IconMapPin, 
-  IconWorld, 
+import {
+  IconMail,
+  IconMapPin,
+  IconWorld,
   IconBrandLinkedin,
-  IconUser,
-  IconBriefcase,
-  IconSchool,
-  IconCertificate,
-  IconCode,
-  IconLanguage
 } from "@tabler/icons-react"
 
 export default function ResumePage() {
   const resume = getResumeData()
 
-  const SkillBar = ({ skill, level }: { skill: string; level: number }) => (
-    <div className="flex items-center justify-between gap-3">
-      <span className="text-sm text-muted-foreground min-w-0 flex-1">{skill}</span>
-      <div className="flex gap-1">
-        {[1, 2, 3, 4, 5].map((dot) => (
-          <div
-            key={dot}
-            className={`w-2 h-2 rounded-full ${
-              dot <= level ? "bg-primary" : "bg-muted"
-            }`}
-          />
-        ))}
+  const initials = resume.personalInfo.name.split(' ').map((n: string) => n[0]).join('')
+
+  const SectionLabel = ({ children }: { children: React.ReactNode }) => (
+    <div className="flex items-center gap-3 mb-6">
+      <span
+        className="text-[10px] font-bold tracking-[0.2em] uppercase"
+        style={{ color: "var(--muted-foreground)" }}
+      >
+        {children}
+      </span>
+      <div className="flex-1 h-px" style={{ background: "var(--border)" }} />
+    </div>
+  )
+
+  const ProgressBar = ({ name, level }: { name: string; level: number }) => (
+    <div className="space-y-1.5">
+      <div className="flex justify-between items-baseline">
+        <span className="text-sm font-medium" style={{ color: "var(--foreground)" }}>{name}</span>
+        <span className="text-xs" style={{ color: "var(--muted-foreground)" }}>
+          {["Beginner", "Basic", "Intermediate", "Advanced", "Expert"][level - 1]}
+        </span>
+      </div>
+      <div
+        className="h-1 rounded-full w-full"
+        style={{ background: "var(--border)" }}
+      >
+        <div
+          className="h-1 rounded-full transition-all duration-700"
+          style={{
+            width: `${(level / 5) * 100}%`,
+            background: "var(--foreground)",
+          }}
+        />
       </div>
     </div>
   )
@@ -54,266 +65,303 @@ export default function ResumePage() {
       <SidebarInset>
         <SiteHeader />
         <div className="flex flex-1 flex-col">
-          <div className="@container/main flex flex-1 flex-col gap-2">
-            <div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6 px-4 lg:px-6">
-              
-              {/* Header Section */}
-              <Card className="mb-6">
-                <CardContent className="p-6">
-                  <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
-                    <Avatar className="w-20 h-20 shrink-0">
-                      <AvatarFallback className="text-2xl font-bold bg-primary text-primary-foreground">
-                        {resume.personalInfo.name.split(' ').map(n => n[0]).join('')}
-                      </AvatarFallback>
-                    </Avatar>
-                    <div className="text-center sm:text-left">
-                      <h1 className="text-3xl font-bold">{resume.personalInfo.name}</h1>
-                      <p className="text-lg text-muted-foreground">{resume.personalInfo.title}</p>
+          <div className="@container/main flex flex-1 flex-col">
+            <div className="max-w-5xl mx-auto w-full px-4 lg:px-8 py-8 space-y-10">
+
+              {/* ── HERO ── */}
+              <header className="relative pb-8" style={{ borderBottom: "1px solid var(--border)" }}>
+                {/* Decorative accent line */}
+                <div
+                  className="absolute top-0 left-0 h-0.5 w-16"
+                  style={{ background: "var(--foreground)" }}
+                />
+
+                <div className="flex flex-col sm:flex-row items-start gap-8 pt-6">
+                  {/* Geometric monogram */}
+                  <div className="relative shrink-0 select-none">
+                    {/* Outer rotated square */}
+                    <div
+                      className="absolute inset-0 rounded-sm"
+                      style={{
+                        border: "1px solid var(--border)",
+                        transform: "rotate(8deg) scale(1.12)",
+                      }}
+                    />
+                    {/* Inner square */}
+                    <div
+                      className="relative w-16 h-16 rounded-sm flex items-center justify-center"
+                      style={{
+                        border: "1.5px solid var(--foreground)",
+                        background: "var(--background)",
+                      }}
+                    >
+                      <span
+                        className="text-xl font-bold tracking-tight"
+                        style={{ color: "var(--foreground)", fontVariant: "small-caps" }}
+                      >
+                        {initials}
+                      </span>
                     </div>
                   </div>
-                </CardContent>
-              </Card>
 
-              <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
-                {/* Left Column - Main Content */}
-                <div className="xl:col-span-2 space-y-6">
-                  
-                  {/* Resume Summary */}
-                  <Card>
-                    <CardContent className="p-6">
-                      <div className="flex items-center gap-3 mb-4">
-                        <div className="p-2 bg-primary/10 rounded-lg">
-                          <IconUser className="w-5 h-5 text-primary" />
-                        </div>
-                        <h2 className="text-xl font-semibold">Resume Summary</h2>
-                      </div>
-                      <div className="text-muted-foreground">
-                        <p>{resume.summary}</p>
-                      </div>
-                    </CardContent>
-                  </Card>
+                  <div className="space-y-1">
+                    <h1
+                      className="text-4xl sm:text-5xl font-bold tracking-tight leading-none"
+                      style={{ color: "var(--foreground)", letterSpacing: "-0.03em" }}
+                    >
+                      {resume.personalInfo.name}
+                    </h1>
+                    <p
+                      className="text-base font-medium tracking-widest uppercase mt-2"
+                      style={{ color: "var(--muted-foreground)", letterSpacing: "0.15em" }}
+                    >
+                      {resume.personalInfo.title}
+                    </p>
 
-                  {/* Experience */}
-                  <div className="space-y-6">
-                    {/* Experience Header */}
-                    <Card>
-                      <CardContent className="p-6">
-                        <div className="flex items-center gap-3">
-                          <div className="p-2 bg-primary/10 rounded-lg">
-                            <IconBriefcase className="w-5 h-5 text-primary" />
-                          </div>
-                          <h2 className="text-xl font-semibold">Experience</h2>
-                        </div>
-                      </CardContent>
-                    </Card>
-                    
-                    {/* Individual Job Cards */}
-                    {resume.experience.map((exp, index) => (
-                      <Card key={index}>
-                        <CardContent className="p-6">
-                          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
-                            <h3 className="font-semibold text-lg">{exp.position}</h3>
-                            <Badge variant="secondary" className="text-xs">
-                              {exp.period}
-                            </Badge>
-                          </div>
-                          <p className="text-primary font-medium mb-3">{exp.company}</p>
-                          {exp.skills && (
-                            <div className="flex flex-wrap gap-2 mb-4">
-                              {exp.skills.map((skill, skillIndex) => (
-                                <Badge key={skillIndex} variant="secondary" className="text-xs">
-                                  {skill}
-                                </Badge>
-                              ))}
-                            </div>
-                          )}
-                          <ul className="text-muted-foreground space-y-2">
-                            {exp.achievements.map((achievement, achIndex) => (
-                              <li key={achIndex} className="flex gap-2">
-                                <span className="text-primary mt-1">•</span>
-                                <span>{achievement}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </CardContent>
-                      </Card>
-                    ))}
+                    {/* Contact row */}
+                    <div className="flex flex-wrap gap-x-5 gap-y-2 pt-3">
+                      {[
+                        { icon: IconMapPin, value: resume.personalInfo.address },
+                        { icon: IconMail, value: resume.personalInfo.email },
+                        ...(resume.personalInfo.website ? [{ icon: IconWorld, value: resume.personalInfo.website }] : []),
+                        ...(resume.personalInfo.linkedin ? [{ icon: IconBrandLinkedin, value: resume.personalInfo.linkedin }] : []),
+                      ].map(({ icon: Icon, value }, i) => (
+                        <span key={i} className="flex items-center gap-1.5 text-xs" style={{ color: "var(--muted-foreground)" }}>
+                          <Icon className="w-3.5 h-3.5 shrink-0" />
+                          {value}
+                        </span>
+                      ))}
+                    </div>
                   </div>
+                </div>
+              </header>
 
-                  {/* Education */}
-                  <Card>
-                    <CardContent className="p-6">
-                      <div className="flex items-center gap-3 mb-6">
-                        <div className="p-2 bg-primary/10 rounded-lg">
-                          <IconSchool className="w-5 h-5 text-primary" />
-                        </div>
-                        <h2 className="text-xl font-semibold">Education</h2>
-                      </div>
-                      
-                      <div className="space-y-4">
-                        {resume.education.map((edu, index) => (
-                          <div key={index}>
-                            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
-                              <h3 className="font-semibold">{edu.degree}</h3>
-                              <Badge variant="secondary" className="text-xs">
-                                {edu.period}
-                              </Badge>
-                            </div>
-                            <p className="text-primary font-medium mb-2">{edu.institution}</p>
-                            {edu.details && (
-                              <ul className="text-muted-foreground text-sm space-y-1">
-                                {edu.details.map((detail, detIndex) => (
-                                  <li key={detIndex} className="flex gap-2">
-                                    <span className="text-primary mt-1">•</span>
-                                    <span>{detail}</span>
+              {/* ── MAIN GRID ── */}
+              <div className="grid grid-cols-1 xl:grid-cols-[1fr_280px] gap-12">
+
+                {/* LEFT — primary content */}
+                <div className="space-y-12 min-w-0">
+
+                  {/* Summary */}
+                  <section>
+                    <SectionLabel>Profile</SectionLabel>
+                    <p
+                      className="text-base leading-relaxed"
+                      style={{ color: "var(--muted-foreground)" }}
+                    >
+                      {resume.summary}
+                    </p>
+                  </section>
+
+                  {/* Experience — vertical timeline */}
+                  <section>
+                    <SectionLabel>Experience</SectionLabel>
+                    <div className="relative">
+                      {/* Vertical rail */}
+                      <div
+                        className="absolute left-[7px] top-2 bottom-2 w-px"
+                        style={{ background: "var(--border)" }}
+                      />
+
+                      <div className="space-y-10">
+                        {resume.experience.map((exp, index) => (
+                          <div key={index} className="relative pl-8">
+                            {/* Timeline node */}
+                            <div
+                              className="absolute left-0 top-[6px] w-3.5 h-3.5 rounded-full border-2 z-10"
+                              style={{
+                                background: index === 0 ? "var(--foreground)" : "var(--background)",
+                                borderColor: "var(--foreground)",
+                              }}
+                            />
+
+                            {/* Content */}
+                            <div className="space-y-3">
+                              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1">
+                                <div>
+                                  <h3
+                                    className="font-semibold text-base leading-snug"
+                                    style={{ color: "var(--foreground)" }}
+                                  >
+                                    {exp.position}
+                                  </h3>
+                                  <p
+                                    className="text-sm font-medium mt-0.5"
+                                    style={{ color: "var(--muted-foreground)" }}
+                                  >
+                                    {exp.company}
+                                  </p>
+                                </div>
+                                <span
+                                  className="text-xs font-mono shrink-0 mt-0.5"
+                                  style={{ color: "var(--muted-foreground)" }}
+                                >
+                                  {exp.period}
+                                </span>
+                              </div>
+
+                              {exp.skills && (
+                                <div className="flex flex-wrap gap-1.5">
+                                  {exp.skills.map((skill, si) => (
+                                    <span
+                                      key={si}
+                                      className="text-[11px] px-2 py-0.5 rounded-sm font-medium"
+                                      style={{
+                                        background: "var(--muted)",
+                                        color: "var(--muted-foreground)",
+                                        letterSpacing: "0.01em",
+                                      }}
+                                    >
+                                      {skill}
+                                    </span>
+                                  ))}
+                                </div>
+                              )}
+
+                              <ul className="space-y-1.5">
+                                {exp.achievements.map((ach, ai) => (
+                                  <li
+                                    key={ai}
+                                    className="flex gap-2.5 text-sm leading-relaxed"
+                                    style={{ color: "var(--muted-foreground)" }}
+                                  >
+                                    <span
+                                      className="mt-[6px] w-1 h-1 rounded-full shrink-0"
+                                      style={{ background: "var(--muted-foreground)", minWidth: "4px" }}
+                                    />
+                                    {ach}
                                   </li>
                                 ))}
                               </ul>
-                            )}
+                            </div>
                           </div>
                         ))}
                       </div>
-                    </CardContent>
-                  </Card>
+                    </div>
+                  </section>
+
+                  {/* Education */}
+                  <section>
+                    <SectionLabel>Education</SectionLabel>
+                    <div className="space-y-6">
+                      {resume.education.map((edu, index) => (
+                        <div
+                          key={index}
+                          className="pl-4"
+                          style={{ borderLeft: "2px solid var(--border)" }}
+                        >
+                          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 mb-1">
+                            <h3
+                              className="font-semibold text-sm leading-snug"
+                              style={{ color: "var(--foreground)" }}
+                            >
+                              {edu.degree}
+                            </h3>
+                            <span
+                              className="text-xs font-mono shrink-0"
+                              style={{ color: "var(--muted-foreground)" }}
+                            >
+                              {edu.period}
+                            </span>
+                          </div>
+                          <p
+                            className="text-sm mb-2"
+                            style={{ color: "var(--muted-foreground)" }}
+                          >
+                            {edu.institution}
+                          </p>
+                          {edu.details && (
+                            <ul className="space-y-1">
+                              {edu.details.map((detail, di) => (
+                                <li
+                                  key={di}
+                                  className="flex gap-2 text-xs"
+                                  style={{ color: "var(--muted-foreground)" }}
+                                >
+                                  <span>—</span>
+                                  <span>{detail}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </section>
 
                   {/* Certifications */}
-                  <Card>
-                    <CardContent className="p-6">
-                      <div className="flex items-center gap-3 mb-6">
-                        <div className="p-2 bg-primary/10 rounded-lg">
-                          <IconCertificate className="w-5 h-5 text-primary" />
+                  <section>
+                    <SectionLabel>Certifications</SectionLabel>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {resume.certifications.map((cert, index) => (
+                        <div
+                          key={index}
+                          className="flex items-start justify-between p-4 rounded-md"
+                          style={{
+                            border: "1px solid var(--border)",
+                            background: "var(--muted)",
+                          }}
+                        >
+                          <p
+                            className="text-sm font-medium leading-snug pr-3"
+                            style={{ color: "var(--foreground)" }}
+                          >
+                            {cert.name}
+                          </p>
+                          <span
+                            className="text-xs font-mono font-bold shrink-0 mt-0.5 tabular-nums"
+                            style={{ color: "var(--muted-foreground)" }}
+                          >
+                            {cert.year}
+                          </span>
                         </div>
-                        <h2 className="text-xl font-semibold">Certifications</h2>
-                      </div>
-                      
-                      <div className="space-y-4">
-                        {resume.certifications.map((cert, index) => (
-                          <div key={index}>
-                            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                              <h3 className="font-semibold">{cert.name}</h3>
-                              <Badge variant="secondary" className="text-xs">
-                                {cert.year}
-                              </Badge>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </CardContent>
-                  </Card>
+                      ))}
+                    </div>
+                  </section>
                 </div>
 
-                {/* Right Column - Sidebar Info */}
-                <div className="space-y-6">
-                  
-                  {/* Personal Info */}
-                  <Card>
-                    <CardContent className="p-6">
-                      <div className="flex items-center gap-3 mb-6">
-                        <div className="p-2 bg-primary/10 rounded-lg">
-                          <IconUser className="w-5 h-5 text-primary" />
-                        </div>
-                        <h2 className="text-lg font-semibold">Personal Info</h2>
-                      </div>
-                      
-                      <div className="space-y-4">
-                        <div className="flex items-center gap-3">
-                          <IconMapPin className="w-4 h-4 text-muted-foreground" />
-                          <div>
-                            <p className="text-sm font-medium">Address</p>
-                            <p className="text-sm text-muted-foreground">{resume.personalInfo.address}</p>
-                          </div>
-                        </div>
-                        
-                        <div className="flex items-center gap-3">
-                          <IconMail className="w-4 h-4 text-muted-foreground" />
-                          <div>
-                            <p className="text-sm font-medium">E-mail</p>
-                            <p className="text-sm text-muted-foreground">{resume.personalInfo.email}</p>
-                          </div>
-                        </div>
-                        
-                        {resume.personalInfo.website && (
-                          <div className="flex items-center gap-3">
-                            <IconWorld className="w-4 h-4 text-muted-foreground" />
-                            <div>
-                              <p className="text-sm font-medium">Website</p>
-                              <p className="text-sm text-muted-foreground">{resume.personalInfo.website}</p>
-                            </div>
-                          </div>
-                        )}
-                        
-                        {resume.personalInfo.linkedin && (
-                          <div className="flex items-center gap-3">
-                            <IconBrandLinkedin className="w-4 h-4 text-muted-foreground" />
-                            <div>
-                              <p className="text-sm font-medium">LinkedIn</p>
-                              <p className="text-sm text-muted-foreground">{resume.personalInfo.linkedin}</p>
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                    </CardContent>
-                  </Card>
+                {/* RIGHT — sidebar */}
+                <div className="space-y-10">
 
                   {/* Skills */}
-                  <Card>
-                    <CardContent className="p-6">
-                      <div className="flex items-center gap-3 mb-6">
-                        <div className="p-2 bg-primary/10 rounded-lg">
-                          <IconBriefcase className="w-5 h-5 text-primary" />
-                        </div>
-                        <h2 className="text-lg font-semibold">Skills</h2>
-                      </div>
-                      
-                      <div className="flex flex-wrap gap-2">
-                        {resume.skills.map((skill, index) => (
-                          <Badge key={index} variant="secondary" className="text-xs">
-                            {skill}
-                          </Badge>
-                        ))}
-                      </div>
-                    </CardContent>
-                  </Card>
+                  <section>
+                    <SectionLabel>Skills</SectionLabel>
+                    <div className="flex flex-wrap gap-2">
+                      {resume.skills.map((skill, index) => (
+                        <span
+                          key={index}
+                          className="text-xs px-2.5 py-1 rounded-sm font-medium"
+                          style={{
+                            border: "1px solid var(--border)",
+                            color: "var(--muted-foreground)",
+                            background: "transparent",
+                          }}
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  </section>
 
-                  {/* Software */}
-                  <Card>
-                    <CardContent className="p-6">
-                      <div className="flex items-center gap-3 mb-6">
-                        <div className="p-2 bg-primary/10 rounded-lg">
-                          <IconCode className="w-5 h-5 text-primary" />
-                        </div>
-                        <h2 className="text-lg font-semibold">Systems / Platforms</h2>
-                      </div>
-                      
-                      <div className="space-y-4">
-                        {resume.software.map((software, index) => (
-                          <div key={index}>
-                            <SkillBar skill={software.name} level={software.level} />
-                          </div>
-                        ))}
-                      </div>
-                    </CardContent>
-                  </Card>
+                  {/* Platforms */}
+                  <section>
+                    <SectionLabel>Platforms</SectionLabel>
+                    <div className="space-y-4">
+                      {resume.software.map((sw, index) => (
+                        <ProgressBar key={index} name={sw.name} level={sw.level} />
+                      ))}
+                    </div>
+                  </section>
 
                   {/* Languages */}
-                  <Card>
-                    <CardContent className="p-6">
-                      <div className="flex items-center gap-3 mb-6">
-                        <div className="p-2 bg-primary/10 rounded-lg">
-                          <IconLanguage className="w-5 h-5 text-primary" />
-                        </div>
-                        <h2 className="text-lg font-semibold">Languages</h2>
-                      </div>
-                      
-                      <div className="space-y-4">
-                        {resume.languages.map((language, index) => (
-                          <div key={index}>
-                            <SkillBar skill={language.name} level={language.level} />
-                          </div>
-                        ))}
-                      </div>
-                    </CardContent>
-                  </Card>
+                  <section>
+                    <SectionLabel>Languages</SectionLabel>
+                    <div className="space-y-4">
+                      {resume.languages.map((lang, index) => (
+                        <ProgressBar key={index} name={lang.name} level={lang.level} />
+                      ))}
+                    </div>
+                  </section>
                 </div>
               </div>
             </div>
