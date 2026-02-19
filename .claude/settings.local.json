@@ -1,7 +1,9 @@
 {
   "permissions": {
     "allow": [
-      "mcp__filesystem__directory_tree"
+      "mcp__filesystem__directory_tree",
+      "Bash(git add:*)",
+      "Bash(git commit:*)"
     ]
   }
 }
